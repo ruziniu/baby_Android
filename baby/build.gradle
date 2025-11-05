@@ -1,0 +1,74 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.keju.baby'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.keju.baby"
+        minSdk 21  // Android 5.0 - Google Play 最低要求
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // 配置源代码目录
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            resources.srcDirs = ['src']
+            aidl.srcDirs = ['src']
+            renderscript.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+        }
+    }
+
+    // 打包选项 - 处理重复文件
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt', 'META-INF/NOTICE', 'META-INF/NOTICE.txt']
+        }
+    }
+
+    lint {
+        // 关闭一些严格的检查，便于旧代码迁移
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // AndroidX 核心库
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+
+    // OkHttp - 现代化的 HTTP 客户端，用于替换 Apache HttpClient
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    // Apache HttpClient 4.x (兼容方案 - 如果需要渐进式迁移)
+    // 注意：Android 6.0+ 需要使用这个包装版本
+    implementation 'org.apache.httpcomponents:httpclient-android:4.3.5.1'
+    implementation 'org.apache.httpcomponents:httpmime:4.5.14'
+
+    // Commons Codec - 用于编码/解码
+    implementation 'commons-codec:commons-codec:1.16.0'
+
+    // 友盟 SDK - 保留原有的 jar 文件
+    // 建议访问友盟官网获取最新版本并使用 Maven 依赖
+    implementation files('libs/umeng_sdk.jar')
+}

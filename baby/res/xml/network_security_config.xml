@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+    网络安全配置
+    Android 9+ 默认禁用明文流量(HTTP)
+    如果你的应用需要使用 HTTP，请根据实际情况配置
+    -->
+
+    <!-- 基础配置：信任系统证书 -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!--
+    生产环境建议：
+    1. 将 cleartextTrafficPermitted 设置为 false
+    2. 只允许特定域名使用 HTTP（如果必要）
+    3. 使用 HTTPS 保护所有网络通信
+
+    示例：只允许特定域名使用 HTTP
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">example.com</domain>
+    </domain-config>
+    -->
+</network-security-config>
